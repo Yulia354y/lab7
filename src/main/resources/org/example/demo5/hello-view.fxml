@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.MediaView?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.demo5.HelloController">
+
+    <content>
+        <VBox spacing="30">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <!-- ===================== DATE PICKER ===================== -->
+            <VBox spacing="10">
+                <Label text="Вибір дати (DatePicker)"/>
+                <HBox spacing="10">
+                    <Label text="Оберіть дату:"/>
+                    <DatePicker fx:id="myDatePicker" onAction="#getDate"/>
+                </HBox>
+                <Label fx:id="dateLabel" text="Дата не вибрана"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ===================== COLOR PICKER ===================== -->
+            <VBox spacing="10">
+                <Label text="Вибір кольору (ColorPicker)"/>
+                <ColorPicker fx:id="myColorPicker" onAction="#changeColor"/>
+
+                <AnchorPane fx:id="scenePane" prefHeight="60" style="-fx-border-color: black;">
+                    <children>
+                        <Label text="Панель, що змінює колір"
+                               layoutX="10" layoutY="20"/>
+                    </children>
+                </AnchorPane>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ===================== SLIDER ===================== -->
+            <VBox spacing="10">
+                <Label text="Слайдер (Slider)"/>
+                <Slider fx:id="mySlider"
+                        min="0" max="100" value="50"
+                        showTickLabels="true"
+                        showTickMarks="true"/>
+                <Label fx:id="sliderLabel" text="50 балів"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ===================== IMAGE LOADER ===================== -->
+            <VBox spacing="10">
+                <Label text="Завантаження зображення (FileChooser + ImageView)"/>
+                <Button text="Обрати зображення" onAction="#chooseImage"/>
+                <ImageView fx:id="imgView"
+                           fitWidth="350"
+                           fitHeight="250"
+                           preserveRatio="true"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ===================== VIDEO PLAYER ===================== -->
+            <VBox spacing="10">
+                <Label text="Відеоплеєр (MediaView)"/>
+
+                <MediaView fx:id="mediaView"
+                           fitWidth="600"
+                           fitHeight="320"
+                           style="-fx-border-color: black;"/>
+
+                <HBox spacing="20">
+                    <Button text="PLAY" onAction="#playVideo"/>
+                    <Button text="PAUSE" onAction="#pauseVideo"/>
+                    <Button text="RESET" onAction="#resetVideo"/>
+                </HBox>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ===================== AUDIO PLAYER ===================== -->
+            <VBox spacing="10">
+                <Label text="Аудіоплеєр (MediaPlayer)"/>
+
+                <Label fx:id="audioLabel" text="Аудіофайл не вибраний"/>
+
+                <ProgressBar fx:id="audioProgress" prefWidth="500"/>
+
+                <HBox spacing="20">
+                    <Button text="Prev" onAction="#prevAudio"/>
+                    <Button text="Play" onAction="#playAudio"/>
+                    <Button text="Pause" onAction="#pauseAudio"/>
+                    <Button text="Next" onAction="#nextAudio"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label text="Гучність:"/>
+                    <Slider fx:id="audioVolume" min="0" max="100" value="50" prefWidth="200"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>
